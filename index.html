@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartes de Prix Modernes et Pro</title>
+<style>
+/* === Background global et style du body === */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #6a11cb, #2575fc); /* dégradé moderne violet → bleu */
+  display: flex;
+  justify-content: center;
+}
+
+/* === Conteneur principal en grille responsive === */
+#pricing-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+}
+
+/* === Carte de prix moderne === */
+.pricing-card {
+  background: #fff; /* carte blanche pour contraste */
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  text-align: center;
+  transition: transform 0.4s, box-shadow 0.4s, background 0.3s;
+}
+
+/* Effet au survol de la carte */
+.pricing-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  background: linear-gradient(145deg, #f3f3f3, #ffffff);
+}
+
+/* Titre de la carte */
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+/* Prix */
+.price {
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff4b2b; /* rouge orangé moderne */
+  margin-bottom: 20px;
+}
+
+/* Liste des fonctionnalités */
+.features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 25px 0;
+  text-align: left;
+}
+
+.features li {
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 15px;
+}
+
+/* Bouton moderne */
+.btn {
+  background: #2575fc; /* bleu vif */
+  color: #fff;
+  padding: 12px 28px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn:hover {
+  background: #6a11cb; /* violet dynamique */
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* Responsive : padding réduit sur mobile */
+@media(max-width: 500px){
+  body {
+    padding: 30px 10px;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- Conteneur des cartes -->
+<div id="pricing-container"></div>
+
+<script>
+/**
+ * Composant réutilisable : Card moderne
+ * @param {string} title - Nom du plan
+ * @param {string} price - Prix
+ * @param {Array<string>} features - Liste des fonctionnalités
+ * @returns {HTMLElement} Carte complète
+ */
+function Card(title, price, features) {
+  const card = document.createElement('div');
+  card.className = 'pricing-card';
+
+  // Titre
+  const cardTitle = document.createElement('h2');
+  cardTitle.className = 'title';
+  cardTitle.textContent = title;
+
+  // Prix
+  const cardPrice = document.createElement('p');
+  cardPrice.className = 'price';
+  cardPrice.textContent = price;
+
+  // Liste des fonctionnalités
+  const cardFeatures = document.createElement('ul');
+  cardFeatures.className = 'features';
+  features.forEach(feature => {
+    const li = document.createElement('li');
+    li.textContent = feature;
+    cardFeatures.appendChild(li);
+  });
+
+  // Bouton d'action
+  const btn = document.createElement('button');
+  btn.className = 'btn';
+  btn.textContent = 'Commencer';
+  btn.addEventListener('click', () => alert(`Vous avez choisi le plan : ${title}`));
+
+  // Assemblage
+  card.append(cardTitle, cardPrice, cardFeatures, btn);
+  return card;
+}
+
+// Conteneur principal
+const container = document.getElementById('pricing-container');
+
+// Création dynamique de cartes professionnelles
+container.appendChild(Card('Basic', '$9.99/mois', ['1 GB Storage', 'Support basique', 'Fonctions essentielles']));
+container.appendChild(Card('Pro', '$19.99/mois', ['10 GB Storage', 'Support prioritaire', 'Fonctions avancées']));
+container.appendChild(Card('Enterprise', '$49.99/mois', ['100 GB Storage', 'Support 24/7', 'Toutes les fonctionnalités']));
+</script>
+
+</body>
+</html>
